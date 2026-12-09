@@ -3,34 +3,41 @@
 <head>
 <meta charset="utf-8">
 <link rel="stylesheet" href="popup.css">
-<style>html,body{margin:0;background:#0b0b0f}</style>
 </head>
 <body>
-<div class="pop" id="pop">
-  <div class="head">
+<main class="pop" id="pop">
+  <header>
     <img src="icons/128.png" alt="">
-    <div class="t"><h1>Unsponsored</h1><p>Your timeline, minus the pitch.</p></div>
+    <b>Unsponsored</b>
     <label class="sw" title="Turn on/off"><input type="checkbox" id="enabled"><i></i></label>
-  </div>
-  <div class="stat">
-    <span class="chip" id="saved">0s saved</span>
-    <div class="n" id="hidden">0</div>
-    <div class="l">sponsored posts hidden</div>
-  </div>
-  <div class="rows">
-    <label class="row">
-      <div class="ic v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div>
-      <div class="t"><b>Paid partnerships</b><span>Creator sponsored posts</span></div>
-      <span class="sw"><input type="checkbox" id="paid"><i></i></span>
-    </label>
-    <label class="row">
-      <div class="ic b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></div>
-      <div class="t"><b>Ads &amp; Promoted</b><span>Posts labeled Ad</span></div>
-      <span class="sw"><input type="checkbox" id="ads"><i></i></span>
-    </label>
-  </div>
-  <div class="foot"><span><span class="dot"></span><span id="status">Active on x.com</span></span><span>v1.0</span></div>
-</div>
+  </header>
+
+  <section class="hero">
+    <div class="n" id="total">0</div>
+    <div class="l"><span id="mood">ads hidden</span> · <span id="saved">0s saved</span></div>
+  </section>
+
+  <section class="stats">
+    <div><b id="today">0</b><span>Today</span></div>
+    <div><b id="week">0</b><span>7 days</span></div>
+    <div><b id="purity">—</b><span>Ad-free</span></div>
+  </section>
+
+  <div class="bars" id="bars"></div>
+
+  <section class="list">
+    <label class="row"><span>Hide paid partnerships</span><span class="sw"><input type="checkbox" id="paid"><i></i></span></label>
+    <label class="row"><span>Hide ads &amp; promoted</span><span class="sw"><input type="checkbox" id="ads"><i></i></span></label>
+    <label class="row"><span>Show a small “hidden” note<small>Lets you peek at the post</small></span><span class="sw"><input type="checkbox" id="fold"><i></i></span></label>
+  </section>
+
+  <section class="top" id="topWrap" hidden>
+    <h3>Most hidden</h3>
+    <ol id="top"></ol>
+  </section>
+
+  <footer><button id="reset">Reset stats</button><span id="ver"></span></footer>
+</main>
 <script src="popup.js"></script>
 </body>
 </html>
